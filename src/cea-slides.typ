@@ -273,7 +273,16 @@
     let markers = (text(fill: color-palette.primary, sym.square.filled), sym.square.filled)
     markers.at(calc.min(x, markers.len() - 1))
   })
-  set enum(numbering: "1.")
+  set enum(full: true, numbering: (..n) => {
+    let level = n.pos().len()
+    if level == 1 {
+      text(fill: color-palette.primary)[*#n.pos().at(level - 1).*]
+    } else if level == 2 {
+      [*#n.pos().at(level - 1).*]
+    } else {
+      [#n.pos().at(level - 1).]
+    }
+  })
 
   body
 }
