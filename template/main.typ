@@ -1,5 +1,5 @@
 #import "@preview/touying:0.6.1": *
-#import "@local/cea-slides:0.2.0": *
+#import "@local/cea-slides:0.2.1": *
 
 #show: cea-theme.with(
   config-info(
@@ -28,14 +28,14 @@
 
 == Slide
 
-1. Pose the question that the presentation will aim to answer.
-2. Determining what problem is to be solved.
-3. Investigate potential ways to solve the problem.
-4. Develop enough of a concrete artifact to evaluate ideas.
-5. Making a decision as to a technical direction.
-6. Actively build!
-7. Confirm that the built artifact is functional.
-8. Operate the built artifact at sufficient load to break it.
-9. Ship and deploy the built artifact.
++ Pose the question that the presentation will aim to answer.
++ Determining what problem is to be solved.
++ Investigate potential ways to solve the problem.
++ Develop enough of a concrete artifact to evaluate ideas.
++ Making a decision as to a technical direction.
++ Actively build!
++ Confirm that the built artifact is functional.
++ Operate the built artifact at sufficient load to break it.
++ Ship and deploy the built artifact.
 
 #end-slide()
