@@ -79,7 +79,12 @@
     stack(
       dir: ttb,
       spacing: 5%,
-      image(logo(self.colors.primary, self.colors.white), height: 40%),
+      stack(
+        dir: ltr,
+        spacing: 5%,
+        image(logo(self.colors.primary, self.colors.white), height: 40%),
+        self.info.at("extra-logos", default: none)
+      ),
       v(10%),
       text(size: 36pt, weight: "bold", self.info.title),
       text(size: 24pt, self.info.subtitle),
@@ -121,7 +126,12 @@
     stack(
       dir: ttb,
       spacing: 5%,
-      image(logo(self.colors.primary, self.colors.white), height: 40%),
+      stack(
+        dir: ltr,
+        spacing: 5%,
+        image(logo(self.colors.primary, self.colors.white), height: 40%),
+        self.info.at("extra-logos", default: none)
+      ),
       v(10%),
       text(size: 36pt, weight: "bold", thanks),
       text(size: 24pt, weight: "bold", questions),
