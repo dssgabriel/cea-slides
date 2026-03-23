@@ -165,7 +165,7 @@
     layout(size => { image(cubes(size.width, size.height, self.colors.primary, cube-postions)) }),
   ))
 
-  self = utils.merge-dicts(self, background, config)
+  self = utils.merge-dicts(self, background, config, config-common(freeze-slide-counter: true))
   touying-slide(self: self, body)
 })
 
