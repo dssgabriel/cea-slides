@@ -58,15 +58,18 @@
   margin: (top: 50pt + 5%),
 )
 
-#let title-slide(config: (:)) = touying-slide-wrapper(self => {
+#let title-slide(config: (:), affiliations: true) = touying-slide-wrapper(self => {
   let affs = self.info.authors.map(author => author.affiliations).flatten().dedup()
-  let tmp  = ((name: underline(self.info.authors.at(0).name), email: self.info.authors.at(0).email, affiliations: self.info.authors.at(0).affiliations), ) + self.info.authors.slice(1)
-  let auths = tmp.map(author =>
-    author.name + super(typographic: false,
-      author.affiliations.map(aff =>
-        str(affs.position(a => a == aff) + 1)
-      ).join[,]
-    )
+  let auths = self.info.authors.map(author-info =>
+    if affiliations {
+      underline(author-info.name) + super(typographic: false,
+        author-info.affiliations.map(aff =>
+          str(affs.position(a => a == aff) + 1)
+        ).join[,]
+      )
+    } else {
+      author-info.name
+    }
   )
 
   let fmt-affs = affs.enumerate().map(
@@ -90,7 +93,7 @@
       text(size: 24pt, self.info.subtitle),
       v(1fr),
       text(size: 16pt, fmt-auths),
-      text(size: 12pt, fmt-affs),
+      if affiliations { text(size: 12pt, fmt-affs) },
       text(size: 12pt, {
         box(width: 1fr, repeat(" "))
         right-footer-info(self)
@@ -119,7 +122,7 @@
   touying-slide(self: self, body)
 })
 
-#let end-slide(config: (:), thanks: "Thank you for your attention", questions: "Questions?") = touying-slide-wrapper(self => {
+#let end-slide(config: (:), thanks: "Thank you for your attention", questions: "Questions?", affiliations: true) = touying-slide-wrapper(self => {
   let main-author = self.info.authors.at(0)
   let body = {
     set text(fill: self.colors.text)
@@ -137,7 +140,7 @@
       text(size: 24pt, weight: "bold", questions),
       v(1fr),
       text(size: 16pt, {[
-        #text(weight: "bold")[#main-author.affiliations.at(0)] \
+        #{if affiliations { text(weight: "bold")[#main-author.affiliations.at(0)] } } \
         #main-author.name \
         #link("mailto:" + main-author.email)
       ]}),
