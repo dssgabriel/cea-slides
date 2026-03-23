@@ -3,6 +3,14 @@
 #import "colors.typ": *
 #import "graphics.typ": *
 
+#let right-footer-info(self) = {
+  if self.info.conference != none {
+    self.info.conference + [ --- ] + utils.display-info-date(self)
+  } else {
+    utils.display-info-date(self)
+  }
+}
+
 #let footer = config-page(footer: self => {
   set text(size: 10pt, fill: self.colors.text)
 
@@ -18,7 +26,7 @@
     column-gutter: 1em,
     image(logo(self.colors.primary, self.colors.white), height: 24pt),
     block(width: 100%)[#short-title --- #self.info.authors.at(0).name],
-    self.info.conference + [ --- ] + utils.display-info-date(self),
+    right-footer-info(self),
     block(width: 100%, height: 100%, text(weight: "bold", fill: self.colors.primary, context utils.slide-counter.display("1/1", both: true))),
   )))
 }, footer-descent: 0%, margin: (bottom: 20pt + 5%))
@@ -80,7 +88,7 @@
       text(size: 12pt, fmt-affs),
       text(size: 12pt, {
         box(width: 1fr, repeat(" "))
-        self.info.conference + [ --- ] + utils.display-info-date(self)
+        right-footer-info(self)
       }),
     )
   }
@@ -125,7 +133,7 @@
       ]}),
       text(size: 12pt, {
         box(width: 1fr, repeat(" "))
-        self.info.conference + [ --- ] + utils.display-info-date(self)
+        right-footer-info(self)
       }),
     )
   }
