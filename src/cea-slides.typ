@@ -21,8 +21,8 @@
   }
 
   align(bottom, block(width: 100%, height: 40pt, inset: 8pt, fill: self.colors.white, grid(
-    align: (center + horizon, left + horizon, left + horizon, center + horizon, left + horizon),
-    columns: (4%, 1fr, auto, 4%),
+    align: (center + horizon, left + horizon, left + horizon, right + horizon),
+    columns: (4%, 1fr, auto, 4%, 0em),
     column-gutter: 1em,
     image(logo(self.colors.primary, self.colors.white), height: 24pt),
     block(width: 100%)[#short-title --- #self.info.authors.at(0).name],
