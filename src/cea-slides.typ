@@ -27,7 +27,7 @@
     image(logo(self.colors.primary, self.colors.white), height: 24pt),
     block(width: 100%)[#short-title --- #self.info.authors.at(0).name],
     right-footer-info(self),
-    block(width: 100%, height: 100%, text(weight: "bold", fill: self.colors.primary, context utils.slide-counter.display("1/1", both: true))),
+    block(width: 100%, height: 100%, text(weight: "bold", fill: self.colors.primary, context utils.slide-counter.display("1/", both: false) + utils.last-slide-number)),
   )))
 }, footer-descent: 0%, margin: (bottom: 20pt + 5%))
 
