@@ -1,4 +1,4 @@
-name: Slide regression tests
+name: CI
 
 on:
   push:
@@ -10,12 +10,14 @@ permissions:
 
 jobs:
   slides:
+    name: Visual regression tests
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - uses: extractions/setup-just@v4
 
       - name: Install Tytanic
         working-directory: ${{ runner.temp }}
@@ -27,7 +29,7 @@ jobs:
           echo "$RUNNER_TEMP/${archive%.tar.xz}" >> "$GITHUB_PATH"
 
       - name: Compare slides to reference images
-        run: tests/run.sh run --no-fail-fast
+        run: just test
 
       - name: Save rendered slides and visual differences
         if: failure()
@@ -39,3 +41,36 @@ jobs:
             tests/*/diff/*.png
           retention-days: 7
           if-no-files-found: ignore
+
+  install:
+    name: Installation tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: Linux
+            runner: ubuntu-24.04
+          - os: macOS
+            runner: macos-latest
+          - os: Windows
+            runner: windows-latest
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: extractions/setup-just@v4
+      - uses: typst-community/setup-typst@v5
+        with:
+          typst-version: "0.15.1"
+      - name: Install for the current user and compile the starter deck
+        shell: pwsh
+        run: |
+          just install --fonts=text,math,code
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $families = typst fonts
+          foreach ($family in 'Poppins', 'Libertinus Math', 'Geist Mono') {
+            if ($family -notin $families) { throw "Missing font family $family" }
+          }
+          typst compile template/main.typ "$env:RUNNER_TEMP/preview.pdf"
