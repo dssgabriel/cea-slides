@@ -1,0 +1,59 @@
+name: Documentation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: extractions/setup-just@v4
+      - name: Install Typst and mdBook
+        working-directory: ${{ runner.temp }}
+        run: |
+          install_tool() {
+            local archive=${1##*/}
+            curl -fsSL --retry 3 "https://github.com/$1" -o "$archive"
+            echo "$2  $archive" | sha256sum --check
+            tar -xf "$archive"
+          }
+          install_tool typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz \
+            a6d077d0a95eed5a2eba715b2dae06be954f624ccbf85758a03f389ded33118c
+          install_tool rust-lang/mdBook/releases/download/v0.5.4/mdbook-v0.5.4-x86_64-unknown-linux-musl.tar.gz \
+            5222beabd3e37dc5be0d18ff99b79058469354db5c220153a1b92db5ba12be89
+          echo "$RUNNER_TEMP/typst-x86_64-unknown-linux-musl" >> "$GITHUB_PATH"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
+      - name: Compile examples and build the book
+        run: just docs
+
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: docs/book
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency: github-pages
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment

@@ -12,7 +12,7 @@ repository = "https://github.com/dssgabriel/cea-slides.git"
 keywords = ["touying", "presentation", "theme"]
 
 compiler = "0.15.0"
-exclude = ["*.pdf", "/tests/", "/.github/", "/justfile"]
+exclude = ["*.pdf", "/tests/", "/.github/", "/docs/", "/justfile"]
 
 [template]
 path = "template"

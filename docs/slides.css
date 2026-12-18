@@ -1,0 +1,7 @@
+/* Give white slides a visible edge on both light and dark reading themes. */
+.content img[src^="generated/"] {
+    display: block;
+    margin: 1.5rem auto;
+    border: 1px solid #8886;
+    background: white;
+}
