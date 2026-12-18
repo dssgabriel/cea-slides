@@ -1,36 +1,49 @@
 #!/usr/bin/env bash
 set -eo pipefail
 
-PKG_NAME=$(grep 'name' typst.toml | cut -d'"' -f2)
-PKG_VERSION=$(grep 'version' typst.toml | cut -d'"' -f2)
-TYPST_PKG_DEST=$HOME/.local/share/typst/packages/local/${PKG_NAME}/${PKG_VERSION}
-print_phase() {
-    pkg=$1
-    phase=$2
-    printf '\033[34m==>\033[0m %s: Executing phase `%s`\n' $pkg $phase
-}
+# Resolve relative package paths before changing to the repository directory.
+if [[ -n ${TYPST_PACKAGE_PATH:-} ]]; then
+    PACKAGE_ROOT=$TYPST_PACKAGE_PATH
+    if [[ $PACKAGE_ROOT != /* ]]; then
+        PACKAGE_ROOT=$PWD/$PACKAGE_ROOT
+    fi
+elif [[ $OSTYPE == darwin* ]]; then
+    PACKAGE_ROOT="$HOME/Library/Application Support/typst/packages"
+else
+    PACKAGE_ROOT="${XDG_DATA_HOME:-$HOME/.local/share}/typst/packages"
+fi
+
+cd "$(dirname "$0")"
+PKG_NAME=$(awk -F '"' '/^name *=/ {print $2; exit}' typst.toml)
+PKG_VERSION=$(awk -F '"' '/^version *=/ {print $2; exit}' typst.toml)
+TYPST_PKG_DEST="$PACKAGE_ROOT/local/${PKG_NAME:?}/${PKG_VERSION:?}"
+
 install_package() {
-    # Check if package is already installed
-    if [ -d "$TYPST_PKG_DEST" ]; then
-        printf '\033[1;32m[+]\033[0m package already installed (%s-%s)\n' $PKG_NAME $PKG_VERSION
-        read -p "replace? [y/N]: " -n 1 -r
-        echo
-        if [[ ! $REPLY =~ ^[Yy]$ ]]; then
-            return
+    if [[ -e $TYPST_PKG_DEST ]]; then
+        printf 'Package already installed at %s\n' "$TYPST_PKG_DEST"
+        if ! read -r -p 'Replace? [y/N] ' || [[ $REPLY != [Yy] ]]; then
+            return 0
         fi
-        rm -rf "$TYPST_PKG_DEST"
     fi
 
-    printf '\033[1;34m==>\033[0;1m Installing local Typst package `\033[32m%s-%s\033[0m`\n' $PKG_NAME $PKG_VERSION
-
-    print_phase "$PKG_NAME" "prepare"
-    mkdir -p $TYPST_PKG_DEST
-
-    print_phase "$PKG_NAME" "install"
-    cp -r src/ assets/ template/ typst.toml LICENSE README.md $TYPST_PKG_DEST
-
-    printf '\033[1;32m[+]\033[0m %s\n' $TYPST_PKG_DEST
+    mkdir -p "$PACKAGE_ROOT/local/$PKG_NAME"
+    stage=$(mktemp -d "$PACKAGE_ROOT/local/$PKG_NAME/.install.XXXXXXXX")
+    trap 'rm -rf "$stage"' EXIT
+    cp -R src assets template typst.toml LICENSE README.md "$stage/"
+    if [[ -e $TYPST_PKG_DEST ]]; then
+        mv "$TYPST_PKG_DEST" "$stage.previous"
+    fi
+    if ! mv "$stage" "$TYPST_PKG_DEST"; then
+        if [[ -e $stage.previous ]]; then
+            mv "$stage.previous" "$TYPST_PKG_DEST"
+        fi
+        return 1
+    fi
+    trap - EXIT
+    rm -rf "$stage.previous"
+    printf 'Installed %s\n' "$TYPST_PKG_DEST"
 }
+
 if [[ $OSTYPE == darwin* ]]; then
     FONT_DIR="$HOME/Library/Fonts"
 else
