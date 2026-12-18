@@ -49,6 +49,33 @@ cp -R src assets template typst.toml LICENSE README.md "$dest/"
 
 See the [Typst documentation][typst-pkg-doc] for other platforms.
 
+## Theme API
+
+[The package entrypoint](src/lib.typ) exports `cea-theme`, four slide
+constructors, `color-palette`, and the individual CEA colors.
+Import Touying separately for its configuration and animation functions.
+
+| Constructor | Purpose |
+| --- | --- |
+| `title-slide()` | Show the title, authors and affiliations. |
+| `outline-slide()` | Link to each top-level section. |
+| `slide[...]` | Create a content slide with the standard header and footer. |
+| `end-slide()` | Show the presenter’s contact details and closing message. |
+
+Use `= Section` for an automatic divider and `== Title` for a content slide.
+For explicit layouts, `slide` accepts Touying’s `composer`, `setting`, and
+`repeat` arguments.
+
+```typ
+#slide(title: [Results], composer: (2fr, 1fr))[
+  Measurements
+][
+  Interpretation
+]
+```
+
+The header, footer, section callback, and graphics helpers are internal.
+
 ## Fonts
 
 The bundled archives include their Open Font License (OFL 1.1) files.
