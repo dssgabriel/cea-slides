@@ -19,14 +19,16 @@
     self.info.title
   }
 
-  align(bottom, block(width: 100%, height: 40pt, inset: 8pt, fill: self.colors.white, grid(
+  align(bottom, block(width: 100%, height: 40pt, inset: (rest: 8pt, right: 8pt + 1em), fill: self.colors.white, grid(
     align: (center + horizon, left + horizon, left + horizon, right + horizon),
-    columns: (4%, 1fr, auto, 4%, 0em),
+    columns: (4%, 1fr, auto, auto),
     column-gutter: 1em,
     image(logo(self.colors.primary, self.colors.white), height: 24pt),
     block(width: 100%)[#short-title --- #self.info.authors.at(0).name],
     right-footer-info(self),
-    block(width: 100%, height: 100%, text(weight: "bold", fill: self.colors.primary, context utils.slide-counter.display("1/", both: false) + utils.last-slide-number)),
+    text(weight: "bold", fill: self.colors.primary, context {
+      utils.slide-counter.display("1/") + utils.last-slide-number
+    }),
   )))
 }, footer-descent: 0%, margin: (bottom: 20pt + 5%))
 
@@ -175,7 +177,7 @@
     layout(size => { image(cubes(size.width, size.height, self.colors.primary, cube-postions)) }),
   ))
 
-  self = utils.merge-dicts(self, background, config, config-common(freeze-slide-counter: true))
+  self = utils.merge-dicts(self, background, config-common(freeze-slide-counter: true), config)
   touying-slide(self: self, body)
 })
 
