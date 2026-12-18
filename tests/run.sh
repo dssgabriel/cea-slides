@@ -23,9 +23,11 @@ trap 'rm -rf "$work"' EXIT
 export TYPST_PACKAGE_PATH="$work/packages"
 ./install.sh
 export TYPST_FONT_PATHS="$work/fonts"
-for archive in fonts/*.zip; do
-    unzip -qo "$archive" -d "$TYPST_FONT_PATHS"
-done
+# The baseline uses Poppins Regular from TTF and the other weights from OTF.
+# Loading both formats lets filesystem enumeration order decide which face wins.
+unzip -qo fonts/poppins.zip '*.otf' '*/Poppins-Regular.ttf' -x '*/Poppins-Regular.otf' -d "$TYPST_FONT_PATHS"
+unzip -qo fonts/geist-mono.zip '*.otf' -d "$TYPST_FONT_PATHS"
+unzip -qo fonts/libertinus-math.zip '*.otf' -d "$TYPST_FONT_PATHS"
 
 # Freeze datetime.today() in the starter deck at noon UTC on 2026-12-18.
 export TZ=UTC SOURCE_DATE_EPOCH=1797595200
