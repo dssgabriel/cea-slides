@@ -1,4 +1,4 @@
-#import "@preview/touying:0.6.1": *
+#import "@preview/touying:0.8.1": *
 #import "@local/cea-slides:0.2.1": *
 
 #show: cea-theme.with(
