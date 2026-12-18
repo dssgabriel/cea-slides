@@ -23,7 +23,7 @@
         align: (center + horizon, left + horizon, left + horizon, right + horizon),
         columns: (4%, 1fr, auto, auto),
         column-gutter: 1em,
-        image(graphics.logo(self.colors.primary, self.colors.white), height: 24pt),
+        image(graphics.cea-logo, height: 24pt),
         block(width: 100%)[#title --- #info.authors.first().name],
         event-info(self),
         text(weight: "bold", fill: self.colors.primary, context {
@@ -73,7 +73,7 @@
     stack(
       dir: ltr,
       spacing: 5%,
-      image(graphics.logo(self.colors.primary, self.colors.white), height: 40%),
+      image(graphics.cea-logo, height: 40%),
       self.info.at("extra-logos", default: none),
     ),
     v(10%),
