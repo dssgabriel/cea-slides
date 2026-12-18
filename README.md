@@ -5,67 +5,68 @@
 Please be aware that it is an **unofficial** theme not endorsed by the CEA, and may not fully adhere to the design specifications.
 
 
+[Preview the slides](docs/preview.pdf)
+
 ## Installation
 
-### 1. Obtain the template
+Use Typst 0.14.2 or newer. The theme and starter deck use Touying 0.6.1.
 
-Download from GitHub:
+On Linux or macOS, install the package and all three fonts with Bash and `unzip`.
+
 ```sh
 git clone https://github.com/dssgabriel/cea-slides.git
+cd cea-slides
+./install.sh --with-fonts=text,math,code
 ```
 
-### 2. Install the package
+Run `./install.sh` alone to skip font installation. The script respects
+`TYPST_PACKAGE_PATH` and asks before replacing an installed version.
 
-Prefer using the provided installation script:
+### Start a presentation
+
 ```sh
-./install.sh
+typst init @local/cea-slides:0.2.1 my-talk
+typst watch my-talk/main.typ
 ```
 
-If you prefer to do it manually:
+For an existing presentation, copy the imports and the `cea-theme.with`
+configuration from [the starter deck](template/main.typ). The first author
+appears in the footer and provides the contact details on the closing slide.
+
+### Manual package installation
+
+From the repository root, copy the package into the `local` namespace.
+
 ```sh
-dest=$HOME/.local/share/typst/packages/$(grep 'name' typst.toml | cut -d'"' -f2)/$(grep 'version' typst.toml | cut -d'"' -f2)
-mkdir -p $dest
-cp -r src/ assets/ template/ typst.toml LICENSE README.md $dest
+case "$(uname -s)" in
+    Darwin) root="$HOME/Library/Application Support/typst/packages" ;;
+    *) root="${XDG_DATA_HOME:-$HOME/.local/share}/typst/packages" ;;
+esac
+dest="${TYPST_PACKAGE_PATH:-$root}/local/cea-slides/0.2.1"
+mkdir -p "$dest"
+cp -R src assets template typst.toml LICENSE README.md "$dest/"
 ```
 
-### 3. Use the theme
-
-Once installed, the package can be imported into your project using the following statement:
-```typ
-#import "@local/cea-slides:0.2.0": *
-```
-
-Alternatively, you can directly start a new project using the provided template:
-```sh
-typst init @local/cea-slides:0.2.0 <PROJECT_PATH>
-```
-
-For more information on local package installation, please refer to the [dedicated Typst documentation][typst-pkg-doc].
-
+See the [Typst documentation][typst-pkg-doc] for other platforms.
 
 ## Fonts
 
-This project also (re)distributes the fonts used by the package under the Open Font License (OFL v1.1):
-- Poppins (text font), the official typeface of the CEA corporate identity;
-- Libertinus (math font), the typeface used for equations (Typst's default);
-- Geist Mono (code font), the typeface used for raw text/code blocks.
+The bundled archives include their Open Font License (OFL 1.1) files.
 
-Install using the provided script:
-```bash
-./install.sh --with-fonts={text,math,code}
-```
+| Installer option | Typeface | Used for |
+| --- | --- | --- |
+| `text` | Poppins | Body text and headings |
+| `math` | Libertinus Math | Equations |
+| `code` | Geist Mono | Inline code and code blocks |
 
-Or manually (for e.g., Poppins):
-```bash
-mkdir -p $HOME/.local/share/fonts
-unzip fonts/poppins.zip -d $HOME/.local/share/fonts
-# IMPORTANT: Reload font cache
-fc-cache -f $HOME/.local/share/fonts
-```
+To install a subset, pass a comma-separated list such as
+`./install.sh --with-fonts=text,code`. To install fonts manually, extract
+the archives in `fonts/` and use your operating system’s font installer.
 
-You can validate that Typst correctly detects the installed fonts using the following command:
-```bash
-typst fonts | grep <FONT_NAME>
+Check which families Typst detects with
+
+```sh
+typst fonts | grep -Ex 'Poppins|Libertinus Math|Geist Mono'
 ```
 
 Alternatively, you can obtain these fonts directly from the official repositories:
