@@ -1,17 +1,17 @@
 # cea-slides
 
-An unofficial [Touying][touying] theme for [Typst][typst] presentations in the visual style of the [CEA][cea].
+An (unofficial) [Touying][touying] theme for crafting scientific [Typst][typst] presentations in the corporate identity of the [French Atomic and alternative Energies Commission (CEA)][cea].
 CEA does not endorse this package.
 
-[Preview the slides][preview]
+You can preview the theme [here][preview].
 
 ## Installation
 
 Download **Source code (tar.gz)** from the [latest release][latest] and extract it into a directory named `cea-slides`.
-From the command line, replace `TAG` with the release tag, including the leading `v`.
+From the command line, replace `<TAG>` with the release tag.
 
 ```sh
-curl -fsSL -o cea-slides.tar.gz https://github.com/dssgabriel/cea-slides/archive/refs/tags/TAG.tar.gz
+curl -fsSL -o cea-slides.tar.gz https://github.com/dssgabriel/cea-slides/archive/refs/tags/<TAG>.tar.gz
 mkdir cea-slides
 tar -xzf cea-slides.tar.gz --strip-components=1 -C cea-slides
 ```
@@ -31,8 +31,8 @@ just install
 ```
 
 To install the Poppins, Libertinus Math and Geist Mono fonts alongside the package, run `just install --fonts text,math,code` instead.
-The installer uses Bash on Linux and macOS and PowerShell on Windows.
-Font installation on Linux and macOS also requires `unzip`.
+The installer is supported on all three major platforms: Linux, macOS, and Windows.
+Font installation on Linux and macOS requires `unzip`.
 
 The installer respects `TYPST_PACKAGE_PATH` and asks before replacing an installed version.
 
@@ -90,9 +90,8 @@ An empty pattern draws nothing.
 ## Fonts
 
 Of the three bundled fonts, only Poppins is an official CEA typeface.
-The theme’s author chose Libertinus Math as the default for equations.
-For code, the author selected Geist Mono because it complements the rest of the theme.
-The SIL Open Font License (OFL) was a factor in choosing both fonts.
+The theme’s author chose Libertinus Math as the default for equations, and Geist Mono for code.
+Both complement the rest of the theme and are freely licensed under the SIL Open Font License (OFL).
 Each archive includes its OFL 1.1 license file.
 
 | Installer option | Typeface | Used for |
