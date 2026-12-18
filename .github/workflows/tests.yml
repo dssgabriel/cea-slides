@@ -1,0 +1,41 @@
+name: Slide regression tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  slides:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Tytanic
+        working-directory: ${{ runner.temp }}
+        run: |
+          archive=tytanic-x86_64-unknown-linux-musl.tar.xz
+          curl -fsSL --retry 3 "https://github.com/typst-community/tytanic/releases/download/v0.4.1/$archive" -o "$archive"
+          echo "cf262206b2c89f4d74690b5c825d5ffce1f633eb2900948b50cc006dccebe32c  $archive" | sha256sum --check
+          tar -xf "$archive"
+          echo "$RUNNER_TEMP/${archive%.tar.xz}" >> "$GITHUB_PATH"
+
+      - name: Compare slides to reference images
+        run: tests/run.sh run --no-fail-fast
+
+      - name: Save rendered slides and visual differences
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: slide-comparisons
+          path: |
+            tests/*/out/*.png
+            tests/*/diff/*.png
+          retention-days: 7
+          if-no-files-found: ignore

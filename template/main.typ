@@ -1,9 +1,10 @@
-#import "@preview/touying:0.6.1": *
+#import "@preview/touying:0.8.1": *
 #import "@local/cea-slides:0.2.3": *
 
 #show: cea-theme.with(
   config-info(
-    // First author is considered the main author/point of contact.
+    // The corresponding author index starts at zero and defaults to the first author.
+    // corresponding-author-idx: 0,
     // Affiliations are automatically annotated accordingly.
     authors: (
       (

@@ -11,8 +11,8 @@ description = "Touying theme for crafting Typst presentations conforming with th
 repository = "https://github.com/dssgabriel/cea-slides.git"
 keywords = ["touying", "presentation", "theme"]
 
-compiler = "0.14.2"
-exclude = ["*.pdf"]
+compiler = "0.15.0"
+exclude = ["*.pdf", "/tests/", "/.github/"]
 
 [template]
 path = "template"
