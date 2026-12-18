@@ -87,6 +87,7 @@ _install $fonts:
     }
 
     if (!$env:fonts) { exit 0 }
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
     $archives = @{ text = 'poppins'; math = 'libertinus-math'; code = 'geist-mono' }
     $names = @{ text = 'Poppins'; math = 'Libertinus Math'; code = 'Geist Mono' }
     $dir = Join-Path $env:LOCALAPPDATA 'Microsoft\Windows\Fonts'
@@ -98,7 +99,8 @@ _install $fonts:
         if ((typst fonts) -contains $name -and (Read-Host "Reinstall $name? [y/N]") -ne 'y') { continue }
         $tmp = Join-Path $env:TEMP ([guid]::NewGuid().ToString())
         try {
-            Expand-Archive -LiteralPath "fonts\$($archives[$family]).zip" -DestinationPath $tmp
+            $archive = (Resolve-Path -LiteralPath "fonts\$($archives[$family]).zip").Path
+            [IO.Compression.ZipFile]::ExtractToDirectory($archive, $tmp)
             foreach ($font in Get-ChildItem $tmp -Recurse -Filter *.otf) {
                 $path = Join-Path $dir $font.Name
                 Copy-Item -LiteralPath $font.FullName -Destination $path -Force
