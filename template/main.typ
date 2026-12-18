@@ -17,8 +17,7 @@
     short-title: [A catchy short title],
     conference: [CEA workshop],
     date: datetime.today(),
-    // Add here images andtext to be displayed next to the CEA logo
-    // in the title and end slides
+    // Place images or text next to the CEA logo on the title and closing slides.
     extra-logos: none,
   ),
 )
