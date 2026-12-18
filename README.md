@@ -25,7 +25,7 @@ Run `./install.sh` alone to skip font installation. The script respects
 ### Start a presentation
 
 ```sh
-typst init @local/cea-slides:0.2.1 my-talk
+typst init @local/cea-slides:0.2.3 my-talk
 typst watch my-talk/main.typ
 ```
 
@@ -42,7 +42,7 @@ case "$(uname -s)" in
     Darwin) root="$HOME/Library/Application Support/typst/packages" ;;
     *) root="${XDG_DATA_HOME:-$HOME/.local/share}/typst/packages" ;;
 esac
-dest="${TYPST_PACKAGE_PATH:-$root}/local/cea-slides/0.2.1"
+dest="${TYPST_PACKAGE_PATH:-$root}/local/cea-slides/0.2.3"
 mkdir -p "$dest"
 cp -R src assets template typst.toml LICENSE README.md "$dest/"
 ```
