@@ -1,71 +1,36 @@
 #import "colors.typ": cea-red
 
-#let raw-data = read("../assets/cea-logo.svg", encoding: none)
+#let cea-logo = read("../assets/cea-logo.svg", encoding: none)
 
-#let logo(background, text) = {
-  bytes(
-    raw-data.slice(0, 383) + bytes(background.to-hex()) + raw-data.slice(390, 404) + bytes(text.to-hex()) + raw-data.slice(411),
-  )
-}
+// Geometry in SVG user units. The rounded vertical scale preserves the
+// original artwork's stroke placement.
+#let half-width = 18
+#let row-height = 1.67 * half-width
+#let cube = "
+<defs>
+  <g id=\"cube\" transform=\"scale(1, 0.5988)\">
+    <g fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.03\">
+      <path d=\"m 0,0.9 -1,-0.77 0,-0.9 1,-0.77 1,0.77 0,0.9 -1,0.77 z\"/>
+      <path d=\"m 0,0 0,0.9\"/>
+      <path d=\"m 0,0 1,-0.77\"/>
+      <path d=\"m 0,0 -1,-0.77\"/>
+    </g>
+    <path fill=\"currentColor\" d=\"m 0,0 0,0.9 -1,-0.77 0,-0.9 1,0.77 z\"/>
+  </g>
+</defs>"
 
-// SVG coordinates use ASCII hyphens, including for negative viewBox origins.
+// Typst uses a Unicode minus sign, but SVG expects an ASCII hyphen.
 #let svg-number(value) = str(value).replace("−", "-")
 
-#let svg-header(width, height) = {
-  let start = bytes(
-    "<?xml version=\"1.0\" encoding=\"utf-8\"?> <svg version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0\" y=\"0\" viewBox=\"0 0 ",
-  )
-  let middle-0 = bytes("pt ")
-  let middle-1 = bytes("pt\" width=\"")
-  let middle-2 = bytes("pt\" height=\"")
-  let end = bytes("pt\" xml:space=\"preserve\">")
-
+#let cubes(viewport, color, positions) = {
+  let scale = str(half-width) + " " + str(row-height)
+  let cells = positions.map(((x, y)) =>
+    "<use href=\"#cube\" x=\"" + svg-number(x) + "\" y=\"" + svg-number(y) + "\"/>"
+  ).join()
   bytes(
-    start + bytes(str(width.abs.pt())) + middle-0 + bytes(str(height.abs.pt())) + middle-1 + bytes(str(width.abs.pt())) + middle-2 + bytes(str(height.abs.pt())) + end,
+    "<svg xmlns=\"http://www.w3.org/2000/svg\" " + viewport + " color=\"" + color.to-hex() + "\">"
+    + cube + "<g transform=\"scale(" + scale + ")\">" + cells + "</g></svg>"
   )
-}
-
-#let svg-style(color) = {
-  let start = bytes("<style type=\"text/css\"> .st0{fill:")
-  let middle = bytes("; stroke:none;} .st1{fill: none; stroke:")
-  let end = bytes("; stroke-width: 0.03;} </style>")
-
-  bytes(start + bytes(color.to-hex()) + middle + bytes(color.to-hex()) + end)
-}
-
-// The original artwork uses a rounded reciprocal of the row pitch (1 / 1.67).
-// Preserve that scale so the cube strokes rasterize as before.
-#let svg-cube-def = bytes("
-<defs><g id=\"cube\" transform=\"scale(1, 0.5988)\">
-  <path class=\"st1\" d=\"m 0,0.9 -1,-0.77 0,-0.9 1,-0.77 1,0.77 0,0.9 -1,0.77 z\"/>
-  <path class=\"st1\" d=\"m 0,0 0,0.9\"/>
-  <path class=\"st1\" d=\"m 0,0 1,-0.77\"/>
-  <path class=\"st1\" d=\"m 0,0 -1,-0.77\"/>
-  <path class=\"st0\" d=\"m 0,0 0,0.9 -1,-0.77 0,-0.9 1,0.77 z\"/>
-</g></defs>")
-
-#let svg-new-cube(x, y) = {
-  let start = bytes("<use href=\"#cube\" x=\"")
-  let middle = bytes("\" y=\"")
-  let end = bytes("\" />")
-
-  bytes(start + bytes(svg-number(x)) + middle + bytes(str(y)) + end)
-}
-
-#let svg-cube-group(positions) = {
-  // Each cube spans two horizontal units. Rows are 1.67 × 18 units apart.
-  let start = bytes("<g transform=\"scale(18, 30.06)\">")
-  let end = bytes("</g>")
-
-  bytes(start + positions.map(pos => {
-    svg-new-cube(..pos)
-  }).sum(default: bytes("")) + end)
-}
-
-#let svg-footer = bytes("</svg>")
-
-#let cubes(header, color, positions) = {
-  header + svg-style(color) + svg-cube-def + svg-cube-group(positions) + svg-footer
 }
 
 // In cube units the width is 2 and adjacent rows share a sloping edge.
@@ -106,9 +71,11 @@
   "################################",
 ))
 
-#let decoration(color, pattern) = layout(size =>
-  image(cubes(svg-header(size.width, size.height), color, pattern))
-)
+// Slide decorations use the full page or header as their clipping viewport.
+#let decoration(color, pattern) = layout(size => {
+  let viewport = "width=\"" + str(size.width.pt()) + "pt\" height=\"" + str(size.height.pt()) + "pt\""
+  image(cubes(viewport, color, pattern))
+})
 
 /// Draw a staggered grid of cubes. Each # marks a cube and each . a gap.
 /// Size is half the width of one cube, excluding its outline.
@@ -122,14 +89,15 @@
   let positions = pattern(rows)
   if positions.len() == 0 { return none }
 
-  // Bound the occupied cells, allowing for the stroke at the cube vertices.
-  let xs = positions.map(pos => pos.first() * 18)
-  let ys = positions.map(pos => pos.last() * 30.06)
-  let left = calc.min(..xs) - 18.5
-  let top = calc.min(..ys) - 1.54 * 18 - 0.5
-  let width = calc.max(..xs) + 18.5 - left
-  let height = calc.max(..ys) + 0.9 * 18 + 0.5 - top
+  // Fit the occupied cells, including the stroke at each vertex.
+  let padding = 0.5
+  let xs = positions.map(pos => pos.first() * half-width)
+  let ys = positions.map(pos => pos.last() * row-height)
+  let left = calc.min(..xs) - half-width - padding
+  let top = calc.min(..ys) - 1.54 * half-width - padding
+  let width = calc.max(..xs) + half-width + padding - left
+  let height = calc.max(..ys) + 0.9 * half-width + padding - top
   let bounds = (left, top, width, height).map(svg-number).join(" ")
-  let header = bytes("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"" + bounds + "\">")
-  image(cubes(header, color, positions), width: size * (width / 18))
+  let svg = cubes("viewBox=\"" + bounds + "\"", color, positions)
+  image(svg, width: size * (width / half-width))
 }
