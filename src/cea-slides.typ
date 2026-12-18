@@ -4,11 +4,10 @@
 #import "graphics.typ": *
 
 #let right-footer-info(self) = {
-  if self.info.conference != none {
-    self.info.conference + [ --- ] + utils.display-info-date(self)
-  } else {
-    utils.display-info-date(self)
-  }
+  let conference = self.info.at("conference", default: none)
+  (conference, utils.display-info-date(self))
+    .filter(field => field not in (none, "", []))
+    .join([ --- ])
 }
 
 #let footer = config-page(footer: self => {
@@ -59,18 +58,19 @@
 )
 
 #let title-slide(config: (:), affiliations: true) = touying-slide-wrapper(self => {
-  let affs = self.info.authors.map(author => author.affiliations).flatten().dedup()
-  let auths = self.info.authors.map(author-info =>
-    if affiliations {
-      underline(author-info.name) + super(typographic: false,
-        author-info.affiliations.map(aff =>
-          str(affs.position(a => a == aff) + 1)
-        ).join[,]
-      )
-    } else {
-      author-info.name
+  let affiliations-of(author) = if affiliations {
+    author.at("affiliations", default: ())
+  } else {
+    ()
+  }
+  let affs = self.info.authors.map(affiliations-of).flatten().dedup()
+  let auths = self.info.authors.enumerate().map(((i, author)) => {
+    if i == 0 { underline(author.name) } else { author.name }
+    let indices = affiliations-of(author).map(aff => str(affs.position(a => a == aff) + 1))
+    if indices.len() > 0 {
+      super(typographic: false, indices.join[,])
     }
-  )
+  })
 
   let fmt-affs = affs.enumerate().map(
     ((i, aff)) => super(str(i + 1)) + [ ] + aff
@@ -93,7 +93,7 @@
       text(size: 24pt, self.info.subtitle),
       v(1fr),
       text(size: 16pt, fmt-auths),
-      if affiliations { text(size: 12pt, fmt-affs) },
+      if affs.len() > 0 { text(size: 12pt, fmt-affs) },
       text(size: 12pt, {
         box(width: 1fr, repeat(" "))
         right-footer-info(self)
@@ -139,11 +139,18 @@
       text(size: 36pt, weight: "bold", thanks),
       text(size: 24pt, weight: "bold", questions),
       v(1fr),
-      text(size: 16pt, {[
-        #{if affiliations { text(weight: "bold")[#main-author.affiliations.at(0)] } } \
-        #main-author.name \
-        #link("mailto:" + main-author.email)
-      ]}),
+      text(size: 16pt, {
+        if affiliations {
+          let aff = main-author.at("affiliations", default: ()).at(0, default: none)
+          if aff != none {
+            text(weight: "bold", aff)
+            linebreak()
+          }
+        }
+        main-author.name
+        linebreak()
+        link("mailto:" + main-author.email)
+      }),
       text(size: 12pt, {
         box(width: 1fr, repeat(" "))
         right-footer-info(self)
