@@ -3,7 +3,8 @@
 
 #show: cea-theme.with(
   config-info(
-    // First author is considered the main author/point of contact.
+    // The corresponding author index starts at zero and defaults to the first author.
+    // corresponding-author-idx: 0,
     // Affiliations are automatically annotated accordingly.
     authors: (
       (

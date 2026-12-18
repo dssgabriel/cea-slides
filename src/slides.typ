@@ -27,17 +27,17 @@
   )
 })
 
-/// Introduce the presentation and underline the first author.
+/// Introduce the presentation and underline the corresponding author.
 #let title-slide(config: (:), affiliations: true) = touying-slide-wrapper(self => {
   self = utils.merge-dicts(self, cover-page(self.colors))
   let body = cover(
     self, self.info.title, self.info.subtitle,
-    ..author-details(self.info.authors, affiliations: affiliations),
+    ..author-details(self.info, affiliations: affiliations),
   )
   touying-slide(self: self, config: config, body)
 })
 
-/// Close with the presenter's contact details. Exclude this slide from the total by default.
+/// Close with the corresponding author's contact details. Exclude this slide from the total by default.
 #let end-slide(
   config: (:),
   thanks: "Thank you for your attention",
@@ -47,7 +47,7 @@
   self = utils.merge-dicts(self, cover-page(self.colors), config-common(freeze-slide-counter: true))
   let body = cover(
     self, thanks, text(weight: "bold", questions),
-    contact(self.info.authors.first(), affiliations: affiliations),
+    contact(self.info, affiliations: affiliations),
   )
   touying-slide(self: self, config: config, body)
 })
