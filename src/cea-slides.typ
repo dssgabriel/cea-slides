@@ -3,6 +3,14 @@
 #import "colors.typ": *
 #import "graphics.typ": *
 
+#let right-footer-info(self) = {
+  if self.info.conference != none {
+    self.info.conference + [ --- ] + utils.display-info-date(self)
+  } else {
+    utils.display-info-date(self)
+  }
+}
+
 #let footer = config-page(footer: self => {
   set text(size: 10pt, fill: self.colors.text)
 
@@ -13,13 +21,13 @@
   }
 
   align(bottom, block(width: 100%, height: 40pt, inset: 8pt, fill: self.colors.white, grid(
-    align: (center + horizon, left + horizon, left + horizon, center + horizon, left + horizon),
-    columns: (4%, 1fr, auto, 4%),
+    align: (center + horizon, left + horizon, left + horizon, right + horizon),
+    columns: (4%, 1fr, auto, 4%, 0em),
     column-gutter: 1em,
     image(logo(self.colors.primary, self.colors.white), height: 24pt),
     block(width: 100%)[#short-title --- #self.info.authors.at(0).name],
-    self.info.conference + [ --- ] + utils.display-info-date(self),
-    block(width: 100%, height: 100%, text(weight: "bold", fill: self.colors.primary, context utils.slide-counter.display("1/1", both: true))),
+    right-footer-info(self),
+    block(width: 100%, height: 100%, text(weight: "bold", fill: self.colors.primary, context utils.slide-counter.display("1/", both: false) + utils.last-slide-number)),
   )))
 }, footer-descent: 0%, margin: (bottom: 20pt + 5%))
 
@@ -50,15 +58,18 @@
   margin: (top: 50pt + 5%),
 )
 
-#let title-slide(config: (:)) = touying-slide-wrapper(self => {
+#let title-slide(config: (:), affiliations: true) = touying-slide-wrapper(self => {
   let affs = self.info.authors.map(author => author.affiliations).flatten().dedup()
-  let tmp  = ((name: underline(self.info.authors.at(0).name), email: self.info.authors.at(0).email, affiliations: self.info.authors.at(0).affiliations), ) + self.info.authors.slice(1)
-  let auths = tmp.map(author =>
-    author.name + super(typographic: false,
-      author.affiliations.map(aff =>
-        str(affs.position(a => a == aff) + 1)
-      ).join[,]
-    )
+  let auths = self.info.authors.map(author-info =>
+    if affiliations {
+      underline(author-info.name) + super(typographic: false,
+        author-info.affiliations.map(aff =>
+          str(affs.position(a => a == aff) + 1)
+        ).join[,]
+      )
+    } else {
+      author-info.name
+    }
   )
 
   let fmt-affs = affs.enumerate().map(
@@ -71,16 +82,21 @@
     stack(
       dir: ttb,
       spacing: 5%,
-      image(logo(self.colors.primary, self.colors.white), height: 40%),
+      stack(
+        dir: ltr,
+        spacing: 5%,
+        image(logo(self.colors.primary, self.colors.white), height: 40%),
+        self.info.at("extra-logos", default: none)
+      ),
       v(10%),
       text(size: 36pt, weight: "bold", self.info.title),
       text(size: 24pt, self.info.subtitle),
       v(1fr),
       text(size: 16pt, fmt-auths),
-      text(size: 12pt, fmt-affs),
+      if affiliations { text(size: 12pt, fmt-affs) },
       text(size: 12pt, {
         box(width: 1fr, repeat(" "))
-        self.info.conference + [ --- ] + utils.display-info-date(self)
+        right-footer-info(self)
       }),
     )
   }
@@ -106,26 +122,31 @@
   touying-slide(self: self, body)
 })
 
-#let end-slide(config: (:), thanks: "Thank you for your attention", questions: "Questions?") = touying-slide-wrapper(self => {
+#let end-slide(config: (:), thanks: "Thank you for your attention", questions: "Questions?", affiliations: true) = touying-slide-wrapper(self => {
   let main-author = self.info.authors.at(0)
   let body = {
     set text(fill: self.colors.text)
     stack(
       dir: ttb,
       spacing: 5%,
-      image(logo(self.colors.primary, self.colors.white), height: 40%),
+      stack(
+        dir: ltr,
+        spacing: 5%,
+        image(logo(self.colors.primary, self.colors.white), height: 40%),
+        self.info.at("extra-logos", default: none)
+      ),
       v(10%),
       text(size: 36pt, weight: "bold", thanks),
       text(size: 24pt, weight: "bold", questions),
       v(1fr),
       text(size: 16pt, {[
-        #text(weight: "bold")[#main-author.affiliations.at(0)] \
+        #{if affiliations { text(weight: "bold")[#main-author.affiliations.at(0)] } } \
         #main-author.name \
         #link("mailto:" + main-author.email)
       ]}),
       text(size: 12pt, {
         box(width: 1fr, repeat(" "))
-        self.info.conference + [ --- ] + utils.display-info-date(self)
+        right-footer-info(self)
       }),
     )
   }
@@ -147,7 +168,7 @@
     layout(size => { image(cubes(size.width, size.height, self.colors.primary, cube-postions)) }),
   ))
 
-  self = utils.merge-dicts(self, background, config)
+  self = utils.merge-dicts(self, background, config, config-common(freeze-slide-counter: true))
   touying-slide(self: self, body)
 })
 
