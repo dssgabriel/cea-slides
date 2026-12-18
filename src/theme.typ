@@ -4,6 +4,23 @@
 #import "colors.typ": color-palette
 #import "slides.typ": slide, new-section-slide
 
+#let locales = (
+  en: (
+    contents: "Contents",
+    thanks: "Thank you for your attention",
+    questions: "Questions?",
+    last-author: [ & ],
+    date-format: "[year]-[month]-[day]",
+  ),
+  fr: (
+    contents: "Sommaire",
+    thanks: "Merci de votre attention",
+    questions: "Des questions ?",
+    last-author: [ et ],
+    date-format: "[day]/[month]/[year]",
+  ),
+)
+
 #let cea-theme(
   aspect-ratio: "16-9",
   lang: "en",
@@ -14,16 +31,21 @@
   body
 ) = {
   let colors = config-colors(..color-palette)
+  let locale = locales.at(lang, default: locales.en)
   // Reapply explicit page options after each slide selects its decorations.
   let overrides = utils.merge-dicts((:), ..args.pos())
-  let store = config-store(title: none, page-overrides: overrides.at("page", default: (:)))
+  let store = config-store(
+    title: none,
+    locale: locale,
+    page-overrides: overrides.at("page", default: (:)),
+  )
   let page = config-page(..utils.page-args-from-aspect-ratio(aspect-ratio))
 
   let common = config-common(
     slide-fn: slide,
     new-section-slide-fn: new-section-slide,
     receive-body-for-new-section-slide-fn: false,
-    datetime-format: "[year]-[month]-[day]",
+    datetime-format: locale.date-format,
   )
 
   show: touying-slides.with(page, common, colors, store, ..args)

@@ -90,8 +90,8 @@
   )
 }
 
-#let author-details(info, affiliations: true) = {
-  let (people, index, corresponding-author) = contributors(info)
+#let author-details(self, affiliations: true) = {
+  let (people, index, corresponding-author) = contributors(self.info)
   if people.len() == 0 {
     return (if affiliations { text(size: 12pt, corresponding-author.affiliations.join[\ ]) },)
   }
@@ -104,7 +104,7 @@
     }
   })
   (
-    text(size: 16pt, names.join([, ], last: [ & ])),
+    text(size: 16pt, names.join([, ], last: self.store.locale.last-author)),
     if affiliations and institutions.len() > 0 {
       text(size: 12pt, institutions.enumerate().map(
         ((i, aff)) => super(str(i + 1)) + [ ] + aff
