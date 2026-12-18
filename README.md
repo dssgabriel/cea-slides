@@ -52,7 +52,7 @@ See the [Typst documentation][typst-pkg-doc] for other platforms.
 ## Theme API
 
 [The package entrypoint](src/lib.typ) exports `cea-theme`, four slide
-constructors, `color-palette`, and the individual CEA colors.
+constructors, `cube-pattern`, `color-palette`, and the individual CEA colors.
 Import Touying separately for its configuration and animation functions.
 
 | Constructor | Purpose |
@@ -74,7 +74,22 @@ For explicit layouts, `slide` accepts Touying’s `composer`, `setting`, and
 ]
 ```
 
-The header, footer, section callback, and graphics helpers are internal.
+### Custom cube patterns
+
+Use `#` for a cube and `.` for a gap. The second row shifts half a cube
+to the right, and the third aligns with the first.
+
+```typ
+#cube-pattern((
+  "###..",
+  ".####",
+  "..###",
+), color: cea-blue.dark, size: 12pt)
+```
+
+The default color is `cea-red`. The default `size` of `18pt` draws a cube
+36pt wide before the outline. The graphic fits the occupied cells, so
+empty outer rows and columns add no padding. An empty pattern draws nothing.
 
 ## Fonts
 
