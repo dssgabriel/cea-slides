@@ -2,7 +2,10 @@
 name = "cea-slides"
 version = "0.2.1"
 entrypoint = "src/lib.typ"
-authors = ["Gabriel Dos Santos <gabriel.dossantos@cea.fr"]
+authors = [
+    "Gabriel Dos Santos <gabriel.dossantos@cea.fr>",
+    "Luc Briand",
+]
 license = "CeCILL-C"
 description = "Touying theme for crafting Typst presentations conforming with the CEA corporate identity"
 repository = "https://github.com/dssgabriel/cea-slides.git"
