@@ -176,7 +176,7 @@
   },
 )
 
-#let new-section-slide(self: none, body) = touying-slide-wrapper(self => {
+#let new-section-slide(self: none, _body) = touying-slide-wrapper(self => {
   set align(bottom)
   let body = stack(
     dir: ttb,
@@ -247,7 +247,12 @@
 
   let page = config-page(paper: "presentation-" + aspect-ratio)
 
-  let common = config-common(slide-fn: slide, new-section-slide-fn: new-section-slide, datetime-format: "[year]-[month]-[day]")
+  let common = config-common(
+    slide-fn: slide,
+    new-section-slide-fn: new-section-slide,
+    receive-body-for-new-section-slide-fn: false,
+    datetime-format: "[year]-[month]-[day]",
+  )
 
   show: touying-slides.with(page, common, colors, store, ..args)
 
