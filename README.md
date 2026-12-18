@@ -74,6 +74,32 @@ Alternatively, you can obtain these fonts directly from the official repositorie
 - [Libertinus](https://github.com/alerque/libertinus)
 - [Geist](https://github.com/vercel/geist-font)
 
+## Visual regression tests
+
+Install [Tytanic 0.4.1](https://github.com/typst-community/tytanic/releases/tag/v0.4.1)
+and put `tt` on your PATH. Run the same checks as CI with Bash and `unzip`.
+
+```sh
+tests/run.sh run --no-fail-fast
+```
+
+The runner installs the checkout and unpacks the bundled fonts in a temporary
+directory. It fixes the date so the starter deck renders consistently. The
+first run needs network access to download Touying unless it is already cached.
+
+Each case has a `test.typ` and one reference PNG per page in `ref/`.
+Inspect the rendered pages in `out/` and differences in `diff/`, or download
+the `slide-comparisons` artifact from a failed GitHub Actions run.
+
+For an intentional layout change, update only the affected cases and review
+the new images before committing them. For example, to refresh the section
+divider and run the full suite again, use
+
+```sh
+tests/run.sh update sections
+tests/run.sh
+```
+
 [cea]: https://www.cea.fr/
 [touying]: https://typst.app/universe/package/touying/
 [typst]: https://typst.app/
