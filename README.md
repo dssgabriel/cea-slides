@@ -34,106 +34,51 @@ To install the Poppins, Libertinus Math and Geist Mono fonts alongside the packa
 The installer is supported on all three major platforms: Linux, macOS, and Windows.
 Font installation on Linux and macOS requires `unzip`.
 
-The installer respects `TYPST_PACKAGE_PATH` and asks before replacing an installed version.
-
-### Start a presentation
-
-```sh
-typst init @local/cea-slides:0.2.3 my-talk
-typst watch my-talk/main.typ
-```
-
-For an existing presentation, copy the imports and the `cea-theme.with` configuration from [the starter deck][template].
-The first author appears in the footer and provides the contact details on the closing slide.
-
-## Theme API
-
-[The package entrypoint][entrypoint] exports `cea-theme`, four slide constructors, `cube-pattern`, `color-palette`, and the individual CEA colors.
-Import Touying separately for its configuration and animation functions.
-
-| Constructor | Purpose |
-| --- | --- |
-| `title-slide()` | Show the title, authors and affiliations. |
-| `outline-slide()` | Link to each top-level section. |
-| `slide[...]` | Create a content slide with the standard header and footer. |
-| `end-slide()` | Show the presenter’s contact details and closing message. |
-
-Use `= Section` for an automatic divider and `== Title` for a content slide.
-For explicit layouts, `slide` accepts Touying’s `composer`, `setting`, and `repeat` arguments.
-
-```typ
-#slide(title: [Results], composer: (2fr, 1fr))[
-  Measurements
-][
-  Interpretation
-]
-```
-
-### Custom cube patterns
-
-Use `#` for a cube and `.` for a gap.
-The second row shifts half a cube to the right, and the third aligns with the first.
-
-```typ
-#cube-pattern((
-  "###..",
-  ".####",
-  "..###",
-), color: cea-blue.dark, size: 12pt)
-```
-
-The default color is `cea-red`.
-The default `size` of `18pt` draws a cube 36pt wide before the outline.
-The graphic fits the occupied cells, so empty outer rows and columns add no padding.
-An empty pattern draws nothing.
-
-## Fonts
+### Fonts
 
 Of the three bundled fonts, only Poppins is an official CEA typeface.
 The theme’s author chose Libertinus Math as the default for equations, and Geist Mono for code.
 Both complement the rest of the theme and are freely licensed under the SIL Open Font License (OFL).
-Each archive includes its OFL 1.1 license file.
 
-| Installer option | Typeface | Used for |
-| --- | --- | --- |
-| `text` | Poppins | Body text and headings |
-| `math` | Libertinus Math | Equations |
-| `code` | Geist Mono | Inline code and code blocks |
+## Usage
 
-To install a subset, pass a comma-separated list such as `just install -f text,code`.
+Save the following as `talk.typ` and run `typst compile talk.typ`.
 
-Run `typst fonts` to check which families Typst detects.
+```typst
+#import "@preview/touying:0.8.1": *
+#import "@local/cea-slides:0.2.3": *
 
-## Visual regression tests
+#show: cea-theme.with(
+  config-info(title: [Heat diffusion], author: [Alex Martin]),
+)
 
-Install [Tytanic 0.4.1][tytanic] and put `tt` on your PATH.
-Run the same checks as CI with Bash and `unzip`.
+#title-slide()
 
-```sh
-just test
+== After the heater switches off
+
+Heat flows from warmer regions to cooler ones.
 ```
 
-The runner installs the checkout and unpacks the bundled fonts in a temporary directory.
-It fixes the date so the starter deck renders consistently.
-The first run needs network access to download Touying unless it is already cached.
+The local import uses the version declared in [typst.toml][manifest].
+See the [user guide][guide] for installation details, rendered examples and the API reference.
 
-Each case has a `test.typ` and one reference PNG per page in `ref/`.
-Inspect the rendered pages in `out/` and differences in `diff/`, or download the `slide-comparisons` artifact from a failed GitHub Actions run.
+## Contributing
 
-For an intentional layout change, update only the affected cases and review the new images before committing them.
-The following commands refresh the section divider and rerun the full suite.
+Anyone can [report a problem or suggest a feature][issues].
+For rendering problems, include a minimal Typst example, your Typst version and a screenshot of the result.
 
-```sh
-tests/run.sh update sections
-tests/run.sh
-```
+We can accept pull requests only from CEA employees.
+Before opening one, run `just test` with [Tytanic 0.4.1][tytanic] and `just docs` with [mdBook 0.5.4][mdbook].
+For intentional visual changes, review the differences in `tests/<case>/diff/` and refresh only the affected cases with `tests/run.sh update <case>`.
 
 [cea]: https://www.cea.fr/
-[entrypoint]: src/lib.typ
+[guide]: https://dssgabriel.github.io/cea-slides/
+[issues]: https://github.com/dssgabriel/cea-slides/issues
 [just]: https://just.systems/
 [latest]: https://github.com/dssgabriel/cea-slides/releases/latest
+[manifest]: typst.toml
+[mdbook]: https://github.com/rust-lang/mdBook/releases/tag/v0.5.4
 [preview]: docs/preview.pdf
-[template]: template/main.typ
 [touying]: https://typst.app/universe/package/touying/
 [typst]: https://typst.app/
 [tytanic]: https://github.com/typst-community/tytanic/releases/tag/v0.4.1
