@@ -1,6 +1,6 @@
 [book]
 title = "cea-slides"
-description = "A guide to making CEA presentations with Typst and Touying."
+description = "A guide to making scientific presentations with Typst and Touying at CEA."
 language = "en"
 src = "src"
 
