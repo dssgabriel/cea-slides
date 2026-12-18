@@ -59,3 +59,30 @@
 #let cubes(width, height, color, positions) = {
   bytes(svg-header(width, height) + svg-style(color) + svg-cube-def + svg-cube-group(positions) + svg-footer)
 }
+
+// Cube rows are offset by half a cell vertically.
+#let row(y, start, end) = range(start, end).map(x => (x, y + 0.5))
+
+#let header-pattern = (
+  ..row(0, 23, 25), ..row(0, 26, 33),
+  ..row(1, 27, 29), ..row(1, 30, 34),
+  ..row(2, 31, 34),
+)
+
+#let cover-pattern = (
+  ..row(0, 21, 32),
+  ..row(1, 22, 33),
+  ..row(2, 22, 33),
+  ..row(3, 23, 25), ..row(3, 27, 34),
+  ..row(4, 27, 34),
+  ..row(5, 28, 35),
+  ..row(6, 28, 35),
+  ..row(7, 29, 31), ..row(7, 32, 36),
+  ..row(8, 33, 36),
+)
+
+#let section-pattern = (..row(0, 0, 32), ..row(1, 1, 33))
+
+#let decoration(color, pattern) = layout(size =>
+  image(cubes(size.width, size.height, color, pattern))
+)
