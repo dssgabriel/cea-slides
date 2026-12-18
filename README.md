@@ -34,12 +34,6 @@ To install the Poppins, Libertinus Math and Geist Mono fonts alongside the packa
 The installer is supported on all three major platforms: Linux, macOS, and Windows.
 Font installation on Linux and macOS requires `unzip`.
 
-### Fonts
-
-Of the three bundled fonts, only Poppins is an official CEA typeface.
-The theme’s author chose Libertinus Math as the default for equations, and Geist Mono for code.
-Both complement the rest of the theme and are freely licensed under the SIL Open Font License (OFL).
-
 ## Usage
 
 Save the following as `talk.typ` and run `typst compile talk.typ`.
