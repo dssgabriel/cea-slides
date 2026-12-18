@@ -17,7 +17,7 @@
   // Reapply explicit page options after each slide selects its decorations.
   let overrides = utils.merge-dicts((:), ..args.pos())
   let store = config-store(title: none, page-overrides: overrides.at("page", default: (:)))
-  let page = config-page(paper: "presentation-" + aspect-ratio)
+  let page = config-page(..utils.page-args-from-aspect-ratio(aspect-ratio))
 
   let common = config-common(
     slide-fn: slide,
