@@ -7,7 +7,7 @@ You can preview the theme [here][preview].
 
 ## Installation
 
-Download **Source code (tar.gz)** from the [latest release][latest] and extract it into a directory named `cea-slides`.
+Download the latest tarball from the [release page][latest] and extract it into a directory named `cea-slides`.
 From the command line, replace `<TAG>` with the release tag.
 
 ```sh
@@ -59,9 +59,9 @@ See the [user guide][guide] for installation details, rendered examples and the 
 ## Contributing
 
 Anyone can [report a problem or suggest a feature][issues].
-For rendering problems, include a minimal Typst example, your Typst version and a screenshot of the result.
+For rendering problems, include a minimal example, your Typst version and a screenshot of the result.
 
-We can accept pull requests only from CEA employees.
+Only pull requests from CEA employees can be accepted.
 Before opening one, run `just test` with [Tytanic 0.4.1][tytanic] and `just docs` with [mdBook 0.5.4][mdbook].
 For intentional visual changes, review the differences in `tests/<case>/diff/` and refresh only the affected cases with `tests/run.sh update <case>`.
 
