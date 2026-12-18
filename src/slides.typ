@@ -58,7 +58,7 @@
   self = page-defaults(self, cover-page(resolved.colors))
   let body = cover(
     resolved, resolved.info.title, resolved.info.subtitle,
-    ..author-details(resolved.info, affiliations: affiliations),
+    ..author-details(resolved, affiliations: affiliations),
   )
   touying-slide(self: self, config: config, body)
 })
@@ -66,14 +66,17 @@
 /// Close with the corresponding author's contact details. Exclude this slide from the total by default.
 #let end-slide(
   config: (:),
-  thanks: "Thank you for your attention",
-  questions: "Questions?",
+  thanks: auto,
+  questions: auto,
   affiliations: true,
 ) = touying-slide-wrapper(self => {
   let resolved = utils.merge-dicts(self, config)
+  let locale = resolved.store.locale
+  let thanks = if thanks == auto { locale.thanks } else { thanks }
+  let questions = if questions == auto { locale.questions } else { questions }
   self = page-defaults(self, cover-page(resolved.colors), config-common(freeze-slide-counter: true))
   let body = cover(
-    resolved, thanks, text(weight: "bold", questions),
+    resolved, thanks, if questions != none { text(weight: "bold", questions) },
     contact(resolved.info, affiliations: affiliations),
   )
   touying-slide(self: self, config: config, body)
@@ -81,9 +84,10 @@
 
 /// List the top-level sections with links to their dividers.
 #let outline-slide(title: auto, config: (:)) = touying-slide-wrapper(self => {
-  self.store.title = if title == auto { "Contents" } else { title }
+  let resolved = utils.merge-dicts(self, config)
+  self.store.title = if title == auto { resolved.store.locale.contents } else { title }
   self = page-defaults(self, footer, header)
-  let colors = utils.merge-dicts(self, config).colors
+  let colors = resolved.colors
   let body = {
     show outline.entry: it => {
       let location = it.element.location()
