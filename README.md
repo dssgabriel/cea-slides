@@ -9,7 +9,7 @@ Please be aware that it is an **unofficial** theme not endorsed by the CEA, and 
 
 ## Installation
 
-Use Typst 0.14.2 or newer. The theme and starter deck use Touying 0.6.1.
+Use Typst 0.15.0 or newer. The theme and starter deck use Touying 0.8.1.
 
 On Linux or macOS, install the package and all three fonts with Bash and `unzip`.
 

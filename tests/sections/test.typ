@@ -1,4 +1,4 @@
-#import "@preview/touying:0.6.1": *
+#import "@preview/touying:0.8.1": *
 #import "/src/lib.typ": *
 
 #show: cea-theme.with(
