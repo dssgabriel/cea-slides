@@ -1,0 +1,45 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/tests.yml
+
+  manual:
+    uses: ./.github/workflows/docs.yml
+    # Match the called workflow's permissions. Only main runs its Pages job.
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+  draft:
+    name: Prepare draft release
+    needs: [checks, manual]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: ceanema-*.zip
+          merge-multiple: true
+          skip-decompress: true
+      - name: Attach the tested archives and generate release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          theme="ceanema-$version.zip"
+          skill="ceanema-skill-$version.zip"
+          unzip -tq "$theme"
+          unzip -tq "$skill"
+          gh release create "$GITHUB_REF_NAME" --verify-tag --draft --generate-notes \
+            "$theme" "$skill"
