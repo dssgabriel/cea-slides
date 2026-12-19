@@ -12,7 +12,7 @@ repository = "https://github.com/dssgabriel/ceanema.git"
 keywords = ["touying", "presentation", "theme"]
 
 compiler = "0.15.0"
-exclude = ["*.pdf", "/tests/", "/.github/", "/docs/", "/skills/", "/dist/", "/justfile"]
+exclude = ["*.pdf", "/tests/", "/.github/", "/docs/", "/skills/", "/dist/", "/justfile", "/dev.just"]
 
 [template]
 path = "template"

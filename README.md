@@ -7,17 +7,16 @@ You can preview the theme [here][preview].
 
 ## Installation
 
-Download the latest tarball from the [release page][latest] and extract it into a directory named `ceanema`.
-From the command line, replace `<TAG>` with the release tag.
+Download `ceanema-<version>.zip` from the [latest release][latest] and extract it to create the `ceanema` directory.
+From the command line, replace `VERSION` with the release number without the leading `v`.
 
 ```sh
-curl -fsSL -o ceanema.tar.gz https://github.com/dssgabriel/ceanema/archive/refs/tags/<TAG>.tar.gz
-mkdir ceanema
-tar -xzf ceanema.tar.gz --strip-components=1 -C ceanema
+version=VERSION
+curl -fsSL -o ceanema.zip "https://github.com/dssgabriel/ceanema/releases/download/v$version/ceanema-$version.zip"
+unzip ceanema.zip
 ```
 
-Releases through `v0.2.3` do not include a justfile.
-If the release lacks a justfile or you want the development version, clone the tip of `main` instead.
+For the development version, or if the release predates the installer, clone the tip of `main` instead.
 
 ```sh
 git clone https://github.com/dssgabriel/ceanema.git
@@ -63,7 +62,7 @@ Anyone can [report a problem or suggest a feature][issues].
 For rendering problems, include a minimal example, your Typst version and a screenshot of the result.
 
 Only pull requests from CEA employees can be accepted.
-Before opening one, run `just test` with [Tytanic 0.4.1][tytanic] and `just docs` with [mdBook 0.5.4][mdbook].
+Before opening one, run `just test` with [Tytanic 0.4.1][tytanic] and `just docs` with [mdBook 0.5.4][mdbook] from a source checkout.
 For intentional visual changes, review the differences in `tests/<case>/diff/` and refresh only the affected cases with `tests/run.sh update <case>`.
 
 [cea]: https://www.cea.fr/
@@ -73,7 +72,7 @@ For intentional visual changes, review the differences in `tests/<case>/diff/` a
 [latest]: https://github.com/dssgabriel/ceanema/releases/latest
 [manifest]: typst.toml
 [mdbook]: https://github.com/rust-lang/mdBook/releases/tag/v0.5.4
-[preview]: docs/preview.pdf
+[preview]: https://github.com/dssgabriel/ceanema/blob/main/docs/preview.pdf
 [skill]: https://dssgabriel.github.io/ceanema/agent-skill.html
 [touying]: https://typst.app/universe/package/touying/
 [typst]: https://typst.app/

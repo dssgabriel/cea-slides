@@ -1,13 +1,11 @@
 """Build the standalone CEAnema skill from a source tree (Python 3.11+)."""
 
 import argparse
-import gzip
-import io
 from pathlib import Path
 import posixpath
 import re
-import tarfile
 import tomllib
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[2]
 SKILL = ROOT / "skills/ceanema"
@@ -68,14 +66,13 @@ def main():
     except (ValueError, FileNotFoundError) as error:
         parser.error(str(error))
     args.output.mkdir(parents=True, exist_ok=True)
-    path = args.output / f"ceanema-skill-{version}.tar.gz"
+    path = args.output / f"ceanema-skill-{version}.zip"
     # Stable paths, permissions and timestamps keep CI and local archives comparable.
-    with gzip.GzipFile(path, "wb", mtime=0) as stream:
-        with tarfile.open(fileobj=stream, mode="w") as archive:
-            for name, data in sorted(files.items()):
-                entry = tarfile.TarInfo(f"ceanema/{name}")
-                entry.size = len(data)
-                archive.addfile(entry, io.BytesIO(data))
+    with ZipFile(path, "w") as archive:
+        for name, data in sorted(files.items()):
+            entry = ZipInfo(f"ceanema/{name}")
+            entry.external_attr = 0o644 << 16
+            archive.writestr(entry, data, compress_type=ZIP_DEFLATED)
     print(path)
 
 
