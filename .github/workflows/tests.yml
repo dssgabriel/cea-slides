@@ -3,20 +3,24 @@ name: CI
 on:
   push:
     branches: [main]
-    tags: ['v*']
+  workflow_call:
   pull_request:
 
 permissions:
   contents: read
 
 jobs:
-  skill:
-    name: Agent skill
+  package:
+    name: Release archives
+    outputs:
+      theme: ${{ steps.theme.outputs.name }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Check package versions
+        run: python3 .github/scripts/release.py --check
       - name: Build and verify the skill archive
         run: |
           args=()
@@ -24,14 +28,28 @@ jobs:
             args+=(--tag "$GITHUB_REF_NAME")
           fi
           archive=$(python3 .github/scripts/package-skill.py "${args[@]}")
-          tar -xzf "$archive" -C "$RUNNER_TEMP"
+          unzip -q "$archive" -d "$RUNNER_TEMP"
           skill="$RUNNER_TEMP/ceanema"
           cmp skills/ceanema/SKILL.md "$skill/SKILL.md"
           diff -r docs/examples "$skill/examples"
           test -s "$skill/references/api/reference.md"
       - uses: actions/upload-artifact@v7
         with:
-          path: dist/ceanema-skill-*.tar.gz
+          path: dist/ceanema-skill-*.zip
+          archive: false
+          if-no-files-found: error
+
+      - name: Package the theme from the checked-out commit
+        id: theme
+        run: |
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("typst.toml", "rb"))["package"]["version"])')
+          name="ceanema-$version.zip"
+          git archive --format=zip --prefix=ceanema/ --output="dist/$name" HEAD \
+            src assets fonts template typst.toml justfile README.md LICENSE
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          path: dist/${{ steps.theme.outputs.name }}
           archive: false
           if-no-files-found: error
 
@@ -43,8 +61,6 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Check package versions
-        run: python3 .github/scripts/release.py --check
       - uses: extractions/setup-just@v4
 
       - name: Install Tytanic
@@ -71,6 +87,7 @@ jobs:
           if-no-files-found: ignore
 
   install:
+    needs: package
     name: Installation tests (${{ matrix.os }})
     strategy:
       fail-fast: false
@@ -85,14 +102,21 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
-          persist-credentials: false
+          name: ${{ needs.package.outputs.theme }}
+          skip-decompress: true
+      - name: Extract the release archive
+        shell: pwsh
+        env:
+          ARCHIVE: ${{ needs.package.outputs.theme }}
+        run: Expand-Archive -LiteralPath $env:ARCHIVE -DestinationPath .
       - uses: extractions/setup-just@v4
       - uses: typst-community/setup-typst@v5
         with:
           typst-version: "0.15.1"
       - name: Install for the current user and compile the starter deck
+        working-directory: ceanema
         shell: pwsh
         run: |
           just install --fonts=text,math,code
