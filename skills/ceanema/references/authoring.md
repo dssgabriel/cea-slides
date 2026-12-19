@@ -12,7 +12,7 @@ If the project uses another version, use its starter deck and matching API.
 From the parent directory of a new project, initialize an unused directory.
 
 ```sh
-typst init @local/ceanema:0.2.3 my-talk
+typst init @local/ceanema:0.3.0 my-talk
 cd my-talk
 ```
 
@@ -29,7 +29,7 @@ This example uses one content slide and a closing slide.
 
 ```typst
 #import "@preview/touying:0.8.1": *
-#import "@local/ceanema:0.2.3": *
+#import "@local/ceanema:0.3.0": *
 
 #show: ceanema.with(
   lang: "fr",
