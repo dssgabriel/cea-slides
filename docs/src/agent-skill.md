@@ -6,7 +6,7 @@ You still need to [install the theme](getting-started.md#install-from-source) se
 
 ## Get the archive
 
-Look for `ceanema-skill-<version>.tar.gz` under **Assets** on the [release page][releases] for your version of CEAnema.
+Look for `ceanema-skill-<version>.zip` under **Assets** on the [release page][releases] for your version of CEAnema.
 The skill first appeared after v0.2.3.
 If you are working from source or your release has no skill asset, [build the archive](#build-from-source) from a checkout that includes the skill.
 
@@ -26,7 +26,7 @@ Replace `VERSION` with the number in the downloaded filename, without the leadin
 
 ```sh
 mkdir -p "$HOME/.agents/skills"
-tar -xzf ceanema-skill-VERSION.tar.gz -C "$HOME/.agents/skills"
+unzip ceanema-skill-VERSION.zip -d "$HOME/.agents/skills"
 ```
 
 For another agent, choose its documented skill directory.
@@ -55,9 +55,6 @@ python3 .github/scripts/package-skill.py
 The script writes the archive to `dist/` using the version in `typst.toml`.
 It needs only the Python standard library.
 The source directory `skills/ceanema/` alone omits the manual and examples.
-
-For a release, download `ceanema-skill-<version>.tar.gz` from the tag's CI run and attach it to the matching GitHub release.
-The build checks that the tag matches the package version.
 
 [releases]: https://github.com/dssgabriel/ceanema/releases
 [codex]: https://developers.openai.com/codex/skills/
