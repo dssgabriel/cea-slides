@@ -17,6 +17,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Check package versions
+        run: python3 .github/scripts/release.py --check
       - uses: extractions/setup-just@v4
 
       - name: Install Tytanic
