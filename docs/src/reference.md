@@ -79,5 +79,5 @@ cube-pattern(rows, color: cea-red, size: 18pt)
 ```
 
 Supply an array of strings containing `#` and `.`. The positive length
-`size` is half a cube’s width. See the [rendered example](graphics.md)
+`size` is half a cube’s width. See the [example](graphics.md)
 and [color constants](graphics.md#palette).

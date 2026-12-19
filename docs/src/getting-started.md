@@ -68,7 +68,7 @@ Save this as `talk.typ` and run `typst compile talk.typ`.
 ```
 
 The first import supplies Touying’s configuration functions. The second
-supplies the theme and slide constructors. The title slide appears above.
+supplies the theme and slide constructors. The title slide opens the presentation.
 The level-two heading starts the second slide.
 
 ![A slide headed “After the heater switches off”](generated/quickstart-2.svg)
