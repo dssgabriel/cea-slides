@@ -1,6 +1,6 @@
 # CEAnema
 
-CEAnema (pronounced /si.ne.ma/, like the French word *cinéma*) is an unofficial [Touying][touying] theme for scientific [Typst][typst] presentations in the visual style of the [French Atomic and Alternative Energies Commission (CEA)][cea].
+CEAnema (pronounced /si.ne.ma/, like the French word *cinéma*) is an unofficial [Touying][touying] theme for scientific [Typst][typst] presentations in the brand identity of the [French Atomic and alternative Energies Commission (CEA)][cea].
 CEA does not endorse this package.
 
 You can preview the theme [here][preview].
