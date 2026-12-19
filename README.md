@@ -55,6 +55,7 @@ Heat flows from warmer regions to cooler ones.
 
 The local import uses the version declared in [typst.toml][manifest].
 See the [user guide][guide] for installation details, rendered examples and the API reference.
+An optional [agent skill][skill] helps you prepare and review scientific presentations.
 
 ## Contributing
 
@@ -73,6 +74,7 @@ For intentional visual changes, review the differences in `tests/<case>/diff/` a
 [manifest]: typst.toml
 [mdbook]: https://github.com/rust-lang/mdBook/releases/tag/v0.5.4
 [preview]: docs/preview.pdf
+[skill]: https://dssgabriel.github.io/ceanema/agent-skill.html
 [touying]: https://typst.app/universe/package/touying/
 [typst]: https://typst.app/
 [tytanic]: https://github.com/typst-community/tytanic/releases/tag/v0.4.1

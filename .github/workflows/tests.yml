@@ -3,12 +3,38 @@ name: CI
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
 
 permissions:
   contents: read
 
 jobs:
+  skill:
+    name: Agent skill
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build and verify the skill archive
+        run: |
+          args=()
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            args+=(--tag "$GITHUB_REF_NAME")
+          fi
+          archive=$(python3 .github/scripts/package-skill.py "${args[@]}")
+          tar -xzf "$archive" -C "$RUNNER_TEMP"
+          skill="$RUNNER_TEMP/ceanema"
+          cmp skills/ceanema/SKILL.md "$skill/SKILL.md"
+          diff -r docs/examples "$skill/examples"
+          test -s "$skill/references/api/reference.md"
+      - uses: actions/upload-artifact@v7
+        with:
+          path: dist/ceanema-skill-*.tar.gz
+          archive: false
+          if-no-files-found: error
+
   slides:
     name: Visual regression tests
     runs-on: ubuntu-24.04

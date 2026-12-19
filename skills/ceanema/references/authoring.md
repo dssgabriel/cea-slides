@@ -93,4 +93,5 @@ The `config` override applies to this slide alone.
 ```
 
 Consult the [API reference](https://dssgabriel.github.io/ceanema/reference.html) for additional options.
-In a CEAnema source checkout, the Markdown chapters in `docs/src/` and compilable examples in `docs/examples/` describe that revision.
+In an installed skill, look under `references/api/` for the matching manual and `examples/` for runnable Typst files, relative to `SKILL.md`.
+In a CEAnema source checkout, the corresponding directories are `docs/src/` and `docs/examples/`.

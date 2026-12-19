@@ -6,3 +6,4 @@
 - [Writing slides](slides.md)
 - [Colors and graphics](graphics.md)
 - [API reference](reference.md)
+- [Agent skill](agent-skill.md)

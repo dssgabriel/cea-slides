@@ -15,7 +15,7 @@ to its divider.
 
 ![Outline with links to Physical model and Numerical method](generated/structure-1.svg)
 
-The first section creates this divider.
+The first section creates a numbered divider.
 
 ![Numbered Physical model section divider](generated/structure-2.svg)
 
