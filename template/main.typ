@@ -1,7 +1,7 @@
 #import "@preview/touying:0.8.1": *
-#import "@local/cea-slides:0.2.3": *
+#import "@local/ceanema:0.2.3": *
 
-#show: cea-theme.with(
+#show: ceanema.with(
   config-info(
     // The corresponding author index starts at zero and defaults to the first author.
     // corresponding-author-idx: 0,

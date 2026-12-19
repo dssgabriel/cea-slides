@@ -1,5 +1,5 @@
 [package]
-name = "cea-slides"
+name = "ceanema"
 version = "0.2.3"
 entrypoint = "src/lib.typ"
 authors = [
@@ -8,7 +8,7 @@ authors = [
 ]
 license = "CeCILL-C"
 description = "Touying theme for crafting Typst presentations conforming with the CEA corporate identity"
-repository = "https://github.com/dssgabriel/cea-slides.git"
+repository = "https://github.com/dssgabriel/ceanema.git"
 keywords = ["touying", "presentation", "theme"]
 
 compiler = "0.15.0"

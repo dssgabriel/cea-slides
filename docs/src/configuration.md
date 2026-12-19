@@ -1,6 +1,6 @@
 # Theme configuration
 
-Apply `cea-theme` once with a document-level show rule. Its named arguments
+Apply `ceanema` once with a document-level show rule. Its named arguments
 select language, slide dimensions and fonts. Pass Touying configuration
 dictionaries such as `config-info(...)` and `config-colors(...)` as positional
 arguments.

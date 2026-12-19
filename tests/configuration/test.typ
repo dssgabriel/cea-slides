@@ -1,7 +1,7 @@
 #import "@preview/touying:0.8.1": *
 #import "/src/lib.typ": *
 
-#show: cea-theme.with(
+#show: ceanema.with(
   config-info(title: [Configuration], author: [Alex Martin]),
   config-colors(primary: cea-blue.dark),
   config-page(footer: [Custom footer]),

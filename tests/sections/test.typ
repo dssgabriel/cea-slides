@@ -1,7 +1,7 @@
 #import "@preview/touying:0.8.1": *
 #import "/src/lib.typ": *
 
-#show: cea-theme.with(
+#show: ceanema.with(
   aspect-ratio: "4-3",
   config-info(title: [Sections], authors: ((name: "Alex Martin",),), date: none),
 )

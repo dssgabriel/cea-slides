@@ -21,7 +21,7 @@
   ),
 )
 
-#let cea-theme(
+#let ceanema(
   aspect-ratio: "16-9",
   lang: "en",
   text-font: "Poppins",

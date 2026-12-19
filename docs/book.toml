@@ -1,5 +1,5 @@
 [book]
-title = "cea-slides"
+title = "CEAnema"
 description = "A guide to making scientific presentations with Typst and Touying at CEA."
 language = "en"
 src = "src"
@@ -8,7 +8,7 @@ src = "src"
 create-missing = false
 
 [output.html]
-git-repository-url = "https://github.com/dssgabriel/cea-slides"
-edit-url-template = "https://github.com/dssgabriel/cea-slides/edit/main/docs/{path}"
+git-repository-url = "https://github.com/dssgabriel/ceanema"
+edit-url-template = "https://github.com/dssgabriel/ceanema/edit/main/docs/{path}"
 no-section-label = true
 additional-css = ["slides.css"]

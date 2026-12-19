@@ -1,13 +1,13 @@
 # API reference
 
-These are the public functions exported by `cea-slides`. The signatures
+These are the public functions exported by `ceanema`. The signatures
 show default values. Import `config-info`, `config-page`, `config-colors`
 and `config-common` from [Touying](https://typst.app/universe/package/touying/).
 
-## cea-theme
+## ceanema
 
 ```typst
-cea-theme(
+ceanema(
   aspect-ratio: "16-9",
   lang: "en",
   text-font: "Poppins",
@@ -18,7 +18,7 @@ cea-theme(
 )
 ```
 
-Apply with `#show: cea-theme.with(...)`. The show rule supplies `body`.
+Apply with `#show: ceanema.with(...)`. The show rule supplies `body`.
 Pass Touying configuration dictionaries as positional arguments.
 See [theme settings](configuration.md) and [metadata fields](metadata.md).
 

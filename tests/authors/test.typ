@@ -1,7 +1,7 @@
 #import "@preview/touying:0.8.1": *
 #import "/src/lib.typ": *
 
-#show: cea-theme.with(config-info(
+#show: ceanema.with(config-info(
   title: [Shared affiliations],
   subtitle: [Only the presenter is underlined],
   authors: (
