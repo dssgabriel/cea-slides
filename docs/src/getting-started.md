@@ -53,7 +53,7 @@ Both complement the rest of the theme and are freely licensed under the SIL Open
 ## Start with the template
 
 ```sh
-typst init @local/ceanema:0.2.3 my-talk
+typst init @local/ceanema:0.3.0 my-talk
 typst watch my-talk/main.typ
 ```
 

@@ -1,5 +1,5 @@
 #import "@preview/touying:0.8.1": *
-#import "@local/ceanema:0.2.3": *
+#import "@local/ceanema:0.3.0": *
 
 #show: ceanema.with(
   config-info(title: [Heat diffusion], author: [Alex Martin]),
