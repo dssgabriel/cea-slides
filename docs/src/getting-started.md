@@ -4,10 +4,6 @@
 theme for presentations in the visual style of the [CEA](https://www.cea.fr/).
 CEA does not endorse this package.
 
-Of the three bundled fonts, only Poppins is an official CEA typeface.
-The theme’s author chose Libertinus Math as the default for equations, and Geist Mono for code.
-Both complement the rest of the theme and are freely licensed under the SIL Open Font License (OFL).
-
 ![The heat diffusion example with the red CEA logo, title and author](generated/quickstart-1.svg)
 
 ## Install from source
@@ -49,6 +45,10 @@ choose a different package root.
 
 If a font looks wrong, run `typst fonts` and check for these names. You can
 also extract the archives in `fonts/` and install the fonts manually.
+
+Of the three bundled fonts, only Poppins is an official CEA typeface.
+The theme’s author chose Libertinus Math as the default for equations, and Geist Mono for code.
+Both complement the rest of the theme and are freely licensed under the SIL Open Font License (OFL).
 
 ## Start with the template
 
