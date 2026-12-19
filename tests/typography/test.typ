@@ -1,7 +1,7 @@
 #import "@preview/touying:0.8.1": *
 #import "/src/lib.typ": *
 
-#show: cea-theme.with(config-info(
+#show: ceanema.with(config-info(
   title: [Numerical methods],
   short-title: [Methods],
   authors: ((name: "Alex Martin",),),

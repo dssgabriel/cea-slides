@@ -1,4 +1,4 @@
-#import "theme.typ": cea-theme
+#import "theme.typ": ceanema
 #import "slides.typ": slide, title-slide, outline-slide, end-slide
 #import "graphics.typ": cube-pattern
 #import "colors.typ": (

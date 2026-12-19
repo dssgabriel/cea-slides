@@ -1,7 +1,7 @@
 #import "@preview/touying:0.8.1": *
 #import "/src/lib.typ": *
 
-#show: cea-theme.with(
+#show: ceanema.with(
   aspect-ratio: "16-10",
   config-info(title: [Wide screens], author: [Alex Martin]),
 )

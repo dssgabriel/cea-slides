@@ -1,6 +1,6 @@
 #import "/src/lib.typ": *
 
-#show: cea-theme.with()
+#show: ceanema.with()
 
 #title-slide()
 

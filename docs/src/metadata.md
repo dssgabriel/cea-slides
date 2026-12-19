@@ -12,7 +12,7 @@ For a single author, use Touying’s `config-info` fields.
 | `conference`, `date` | Covers and footer, separated by a dash when both are present |
 | `logo` | Beside the CEA logo on both covers |
 
-All fields are optional. A plain `#show: cea-theme.with()` is enough for
+All fields are optional. A plain `#show: ceanema.with()` is enough for
 a deck of content slides.
 
 ## Multiple authors

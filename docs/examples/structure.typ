@@ -1,7 +1,7 @@
 #import "@preview/touying:0.8.1": *
-#import "@local/cea-slides:0.2.3": *
+#import "@local/ceanema:0.2.3": *
 
-#show: cea-theme.with()
+#show: ceanema.with()
 
 #outline-slide(title: [Today’s questions])
 

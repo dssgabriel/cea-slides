@@ -1,7 +1,7 @@
 #import "@preview/touying:0.8.1": *
 #import "/src/lib.typ": *
 
-#show: cea-theme.with(config-info(
+#show: ceanema.with(config-info(
   title: [No conference or affiliations],
   authors: ((name: "Alex Martin", email: "alex@example.org"),),
   date: [2026],

@@ -1,4 +1,4 @@
-#import "@local/cea-slides:0.2.3": cube-pattern, cea-blue
+#import "@local/ceanema:0.2.3": cube-pattern, cea-blue
 
 #set page(width: auto, height: auto, margin: 12pt)
 

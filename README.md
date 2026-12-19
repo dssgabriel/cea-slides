@@ -1,32 +1,32 @@
-# cea-slides
+# CEAnema
 
-An (unofficial) [Touying][touying] theme for crafting scientific [Typst][typst] presentations in the corporate identity of the [French Atomic and alternative Energies Commission (CEA)][cea].
+CEAnema (pronounced /si.ne.ma/, like the French word *cinéma*) is an unofficial [Touying][touying] theme for scientific [Typst][typst] presentations in the visual style of the [French Atomic and Alternative Energies Commission (CEA)][cea].
 CEA does not endorse this package.
 
 You can preview the theme [here][preview].
 
 ## Installation
 
-Download the latest tarball from the [release page][latest] and extract it into a directory named `cea-slides`.
+Download the latest tarball from the [release page][latest] and extract it into a directory named `ceanema`.
 From the command line, replace `<TAG>` with the release tag.
 
 ```sh
-curl -fsSL -o cea-slides.tar.gz https://github.com/dssgabriel/cea-slides/archive/refs/tags/<TAG>.tar.gz
-mkdir cea-slides
-tar -xzf cea-slides.tar.gz --strip-components=1 -C cea-slides
+curl -fsSL -o ceanema.tar.gz https://github.com/dssgabriel/ceanema/archive/refs/tags/<TAG>.tar.gz
+mkdir ceanema
+tar -xzf ceanema.tar.gz --strip-components=1 -C ceanema
 ```
 
 Releases through `v0.2.3` do not include a justfile.
 If the release lacks a justfile or you want the development version, clone the tip of `main` instead.
 
 ```sh
-git clone https://github.com/dssgabriel/cea-slides.git
+git clone https://github.com/dssgabriel/ceanema.git
 ```
 
 With Typst 0.15.0 or later and [just][just] 1.46 or later installed, run the following commands from the parent directory.
 
 ```sh
-cd cea-slides
+cd ceanema
 just install
 ```
 
@@ -40,9 +40,9 @@ Save the following as `talk.typ` and run `typst compile talk.typ`.
 
 ```typst
 #import "@preview/touying:0.8.1": *
-#import "@local/cea-slides:0.2.3": *
+#import "@local/ceanema:0.2.3": *
 
-#show: cea-theme.with(
+#show: ceanema.with(
   config-info(title: [Heat diffusion], author: [Alex Martin]),
 )
 
@@ -66,10 +66,10 @@ Before opening one, run `just test` with [Tytanic 0.4.1][tytanic] and `just docs
 For intentional visual changes, review the differences in `tests/<case>/diff/` and refresh only the affected cases with `tests/run.sh update <case>`.
 
 [cea]: https://www.cea.fr/
-[guide]: https://dssgabriel.github.io/cea-slides/
-[issues]: https://github.com/dssgabriel/cea-slides/issues
+[guide]: https://dssgabriel.github.io/ceanema/
+[issues]: https://github.com/dssgabriel/ceanema/issues
 [just]: https://just.systems/
-[latest]: https://github.com/dssgabriel/cea-slides/releases/latest
+[latest]: https://github.com/dssgabriel/ceanema/releases/latest
 [manifest]: typst.toml
 [mdbook]: https://github.com/rust-lang/mdBook/releases/tag/v0.5.4
 [preview]: docs/preview.pdf
